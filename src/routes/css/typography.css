@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Fira+Code:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+
+/* @link https://utopia.fyi/type/calculator?c=360,18,1.2,1240,20,1.25,5,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
+
+:root {
+  /* Fonts */
+  --font-serif-heading: "Crimson Text", serif;
+  --font-sans-serif: "Plus Jakarta Sans", sans-serif;
+  --font-sans-serif-alt: "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Fluid Type Scale */
+  --step--2: clamp(0.7813rem, 0.7736rem + 0.0341vw, 0.8rem);
+  --step--1: clamp(0.9375rem, 0.9119rem + 0.1136vw, 1rem);
+  --step-0: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --step-1: clamp(1.35rem, 1.2631rem + 0.3864vw, 1.5625rem);
+  --step-2: clamp(1.62rem, 1.4837rem + 0.6057vw, 1.9531rem);
+  --step-3: clamp(1.944rem, 1.7405rem + 0.9044vw, 2.4414rem);
+  --step-4: clamp(2.3328rem, 2.0387rem + 1.3072vw, 3.0518rem);
+  --step-5: clamp(2.7994rem, 2.384rem + 1.8461vw, 3.8147rem);
+
+  /* Hero Container Font Sizes */
+  --hero-p-font-size: max(var(--step-5), 23cqw);
+  --hero-p-font-size-2: max(var(--step-2), 9.5cqw);
+
+  @media (max-width: 500px) {
+    --hero-p-font-size-2: max(var(--step-4), 4.6cqw);
+  }
+
+  @media (max-width: 430px) {
+    --hero-p-font-size-2: max(var(--step-2), 4.6cqw);
+  }
+}
+
+body {
+  font-family: var(--font-sans-serif);
+  font-size: var(--step-0);
+}
+
+p {
+  margin-block: var(--space-xs) var(--space-s);
+}
+
+/* Hero Container Typography */
+.hero p {
+  font-family: var(--font-serif-heading);
+  font-size: var(--hero-p-font-size);
+  line-height: 0.95;
+
+  &.second {
+    font-size: var(--hero-p-font-size-2);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: var(--font-serif-heading);
+  font-weight: 400;
+  font-style: normal;
+}
+
+h1,
+.h1 {
+  font-size: var(--step-5);
+  margin-block: var(--space-l) var(--space-xl);
+}
+
+h2,
+.h2 {
+  font-size: var(--step-4);
+  margin-block: var(--space-m) var(--space-l);
+}
+
+h3,
+.h3 {
+  font-size: var(--step-3);
+  margin-block: var(--space-s) var(--space-m);
+}
+
+h4,
+.h4 {
+  font-size: var(--step-2);
+  margin-block: var(--space-xs) var(--space-s);
+}
+
+h5,
+.h5 {
+  font-size: var(--step-1);
+  margin-block: var(--space-xs) var(--space-s);
+}
+
+h6,
+.h6 {
+  font-size: var(--step-0);
+  margin-block: var(--space-xs) var(--space-s);
+}

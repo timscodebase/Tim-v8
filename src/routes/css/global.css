@@ -1,0 +1,179 @@
+@layer reset, typography, main, components, utilities;
+
+@import url("./reset.css") layer(reset);
+@import url("./typography.css") layer(typography);
+
+:root {
+  color-scheme: dark light;
+
+  /* 1. Base / Seed Tokens (Update these to reskin the system) */
+  --base-dark: oklch(0.135937 0.032895 56.993415);
+  --base-light: oklch(0.965674 0.022968 65.466458);
+  --base-accent: oklch(0.628822 0.160382 52.624654);
+
+  /* 2. Derived Scale Tokens (Computed automatically from base seeds) */
+  --dark-deepest: oklch(from var(--base-dark) calc(l * 0.6) calc(c * 0.7) h);
+  --dark-base: var(--base-dark);
+  --dark-elevated: oklch(from var(--base-dark) calc(l + 0.06) calc(c * 0.85) h);
+  --dark-subtle: oklch(from var(--base-dark) calc(l + 0.12) calc(c * 0.7) h);
+
+  --light-brightest: oklch(from var(--base-light) min(1, calc(l + 0.03)) calc(c * 0.5) h);
+  --light-base: var(--base-light);
+  --light-muted: oklch(from var(--base-light) calc(l - 0.05) calc(c * 0.85) h);
+  --light-subtle: oklch(from var(--base-light) calc(l - 0.1) calc(c * 0.75) h);
+
+  --accent-base: var(--base-accent);
+  --accent-soft: color-mix(in oklab, var(--accent-base) 16%, transparent);
+  --accent-strong: oklch(from var(--accent-base) calc(l - 0.08) c h);
+
+  /* 3. Semantic Tokens (Consumed by layers below) */
+  --surface-1: light-dark(var(--light-base), var(--dark-base));
+  --surface-2: light-dark(var(--light-muted), var(--dark-elevated));
+  --surface-3: light-dark(
+    color-mix(in oklab, var(--light-muted) 80%, var(--accent-base) 20%),
+    color-mix(in oklab, var(--dark-elevated) 80%, var(--accent-base) 20%)
+  );
+  --surface-4: light-dark(var(--light-brightest), var(--dark-deepest));
+
+  --text-1: light-dark(var(--dark-base), var(--light-base));
+  --text-2: light-dark(
+    color-mix(in oklab, var(--dark-base) 72%, var(--light-base) 28%),
+    color-mix(in oklab, var(--light-base) 72%, var(--dark-base) 28%)
+  );
+
+  --border-subtle: light-dark(var(--light-subtle), var(--dark-subtle));
+  --accent: var(--accent-base);
+  --accent-tint: var(--accent-soft);
+
+  /* Inverted / Contrast Surfaces (e.g., callouts, badges, high-contrast pills) */
+  --surface-inverse: light-dark(var(--dark-base), var(--light-base));
+  --text-inverse: light-dark(var(--light-base), var(--dark-base));
+
+  /* Fluid Spacing */
+  --space-4xs: 0.15rem;
+  --space-3xs: 0.3125rem;
+  --space-2xs: clamp(0.5625rem, 0.5369rem + 0.1136vw, 0.625rem);
+  --space-xs: clamp(0.875rem, 0.8494rem + 0.1136vw, 0.9375rem);
+  --space-s: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --space-m: clamp(1.6875rem, 1.6108rem + 0.3409vw, 1.875rem);
+  --space-l: clamp(2.25rem, 2.1477rem + 0.4545vw, 2.5rem);
+  --space-l-w: clamp(2.25svw, 4.9886svw, 2.5svw);
+  --space-xl: clamp(3.375rem, 3.2216rem + 0.6818vw, 3.75rem);
+  --space-2xl: clamp(4.5rem, 4.2955rem + 0.9091vw, 5rem);
+  --space-3xl: clamp(6.75rem, 6.4432rem + 1.3636vw, 7.5rem);
+
+  /* Motion */
+  --timing-1: 0.25s;
+  --timing-2: 0.5s;
+}
+
+@media (color-gamut: p3) {
+  :root {
+    --base-dark: oklch(0.1368 0.0345 60.88);
+    --base-light: oklch(0.9662 0.0247 60.88);
+    --base-accent: oklch(0.6279 0.1677 56.993415);
+  }
+}
+
+@layer main {
+  body {
+    color: var(--text-1);
+    background: var(--surface-1);
+    transition:
+      color var(--timing-2) ease,
+      background var(--timing-2) ease;
+  }
+
+  main {
+    padding: var(--space-s);
+  }
+
+  footer {
+    padding: var(--space-s);
+    background: var(--surface-4);
+    border-top: var(--space-3xs) solid var(--accent);
+  }
+}
+
+@layer components {
+  .hero {
+    container: hero / size;
+    min-height: 180px;
+    height: 45cqw;
+    padding: var(--space-s);
+    text-align: center;
+    border-bottom: var(--space-l-w) solid var(--accent);
+
+    @media (min-width: 680px) {
+      height: 42cqw;
+    }
+  }
+
+  .card {
+    flex: 1;
+    min-width: min(300px, 100%);
+    padding: var(--space-s);
+    background: linear-gradient(to bottom, var(--surface-2), var(--surface-4));
+    border: var(--space-4xs) solid var(--surface-3);
+    border-radius: var(--space-l);
+    corner-shape: squircle;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-s);
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--timing-1) ease,
+      scale var(--timing-1) ease,
+      background var(--timing-2) ease;
+
+    @media (max-width: 680px) {
+      width: 100%;
+    }
+  }
+
+  .reverse-hover:has(.card:hover, .card:focus-within) .card:not(:hover):not(:focus-within) {
+    opacity: 0.55;
+    scale: 0.98;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition:
+        opacity var(--timing-1) ease,
+        background var(--timing-2) ease;
+    }
+
+    .reverse-hover:has(.card:hover, .card:focus-within) .card:not(:hover):not(:focus-within) {
+      scale: 1;
+    }
+  }
+}
+
+@layer utilities {
+  .flex {
+    display: flex;
+    gap: var(--space-s);
+    padding: var(--space-s);
+
+    &.flex-space-around {
+      justify-content: space-around;
+    }
+
+    &.flex-wrap {
+      flex-wrap: wrap;
+    }
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+
+    @media (max-width: 680px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
