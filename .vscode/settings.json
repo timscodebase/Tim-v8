@@ -1,0 +1,17 @@
+{
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#050630",
+    "titleBar.inactiveBackground": "#040527",
+    "titleBar.activeForeground": "#FFFFFF",
+    "titleBar.inactiveForeground": "#FFFFFF99",
+    "titleBar.border": "#040524",
+    "statusBar.background": "#050630",
+    "statusBar.foreground": "#FFFFFF",
+    "statusBar.border": "#040524",
+    "statusBar.noFolderBackground": "#050630",
+    "statusBar.debuggingBackground": "#05052b",
+    "statusBarItem.hoverBackground": "#04052a",
+    "statusBarItem.prominentBackground": "#04052a",
+    "statusBarItem.remoteBackground": "#05062c"
+  }
+}
