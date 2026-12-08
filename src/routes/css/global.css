@@ -34,6 +34,7 @@
     color-mix(in oklab, var(--dark-elevated) 80%, var(--accent-base) 20%)
   );
   --surface-4: light-dark(var(--light-brightest), var(--dark-deepest));
+  --surface-4-rev: light-dark(var(--dark-deepest), var(--light-brightest));
 
   --text-1: light-dark(var(--dark-base), var(--light-base));
   --text-2: light-dark(
@@ -45,7 +46,7 @@
   --accent: var(--accent-base);
   --accent-tint: var(--accent-soft);
 
-  /* Inverted / Contrast Surfaces (e.g., callouts, badges, high-contrast pills) */
+  /* Inverted / Contrast Surfaces */
   --surface-inverse: light-dark(var(--dark-base), var(--light-base));
   --text-inverse: light-dark(var(--light-base), var(--dark-base));
 
@@ -75,6 +76,12 @@
   }
 }
 
+@keyframes stack-card-scale {
+  to {
+    transform: scale(calc(1.1 - (0.1 * var(--reverse-index))));
+  }
+}
+
 @layer main {
   body {
     color: var(--text-1);
@@ -85,6 +92,8 @@
   }
 
   main {
+    display: grid;
+    gap: var(--space-2xl);
     padding: var(--space-s);
   }
 
@@ -92,6 +101,13 @@
     padding: var(--space-s);
     background: var(--surface-4);
     border-top: var(--space-3xs) solid var(--accent);
+  }
+
+  button {
+    background: var(--accent-strong);
+    color: contrast-color(var(--accent-strong));
+    border: none;
+    outline: none;
   }
 }
 
@@ -139,6 +155,81 @@
     scale: 0.98;
   }
 
+  /* Stacking Cards Section */
+  .stacking-cards {
+    --numcards: 4;
+    --stack-offset: var(--space-m);
+    --stack-peek: var(--space-m);
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+    max-width: 64rem;
+    width: 100%;
+    margin-inline: auto;
+    padding-bottom: calc(var(--numcards) * var(--stack-peek));
+    view-timeline-name: --cards-element-scrolls-in-body;
+  }
+
+  .stacking-card {
+    --index0: calc(var(--index) - 1);
+    --reverse-index: calc(var(--numcards) - var(--index0));
+    --reverse-index0: calc(var(--reverse-index) - 1);
+
+    position: sticky;
+    top: calc(var(--stack-offset) + (var(--index0) * var(--stack-peek)));
+    /*padding-bottom: calc(var(--reverse-index0) * var(--stack-peek));*/
+    padding: 0;
+  }
+
+  .stacking-card__content {
+    min-height: clamp(16rem, 32svh, 22rem);
+    padding: 0;
+    transform-origin: 50% 0%;
+    box-shadow: 0 1rem 2.5rem -1rem color-mix(in oklab, var(--dark-deepest) 65%, transparent);
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    container: stacking-card / size;
+
+    .stacking-card__content__left,
+    .stacking-card__content__right {
+      width: 48%;
+      height: clamp(16rem, 32svh, 22rem);
+    }
+
+    .stacking-card__content__left {
+      background: var(--surface-4-rev);
+      color: var(--text-inverse);
+      padding: var(--space-m);
+
+      h2 {
+        font-family: var(--font-sans-serif-alt);
+        font-weight: bold;
+      }
+    }
+
+    .stacking-card__content__right {
+      padding-top: var(--space-l);
+
+      p {
+        font-family: var(--font-serif-heading);
+      }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .stacking-card__content {
+      --start-range: calc(var(--index0) / var(--numcards) * 100%);
+      --end-range: calc(var(--index) / var(--numcards) * 100%);
+
+      will-change: transform;
+      animation: linear stack-card-scale forwards;
+      animation-timeline: --cards-element-scrolls-in-body;
+      animation-range: exit-crossing var(--start-range) exit-crossing var(--end-range);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .card {
       transition:
@@ -148,6 +239,11 @@
 
     .reverse-hover:has(.card:hover, .card:focus-within) .card:not(:hover):not(:focus-within) {
       scale: 1;
+    }
+
+    .stacking-card__content {
+      animation: none;
+      transform: none;
     }
   }
 }
